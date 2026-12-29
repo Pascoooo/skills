@@ -1,0 +1,8 @@
+#!/bin/sh
+# Ricollega skill e regole dopo pull o checkout: git riscrive i file e romperebbe l'hard link di Windows.
+cd "$(git rev-parse --show-toplevel)" || exit 0
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*) powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./setup.ps1 >/dev/null ;;
+  *) sh ./setup.sh >/dev/null ;;
+esac
+exit 0
