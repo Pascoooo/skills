@@ -1,6 +1,6 @@
 ---
 name: pasco-loop
-description: Ciclo completo di Pasco per sistemare un progetto intero, universitario o no. Revisione, studio onesto, documentazione come fonte di verità, implementazione a moduli con Opus, revisione di Astra e controllo di Fable a fine modulo. Usarla quando Pasco dice "pasco loop", "fai il loop", "il solito ciclo", o chiede di rivedere, ripulire e riordinare un progetto intero.
+description: Ciclo completo di Pasco per sistemare un progetto intero, universitario o no. Revisione, studio onesto, documentazione come fonte di verità, implementazione a moduli con Opus, revisione di Astra e controllo di Opus 5.6 XHigh a fine modulo. Usarla quando Pasco dice "pasco loop", "fai il loop", "il solito ciclo", o chiede di rivedere, ripulire e riordinare un progetto intero.
 ---
 
 # Ciclo di lavoro su un progetto
@@ -14,8 +14,8 @@ Una chat coordinatrice per progetto. Il ciclo è lo stesso per i progetti univer
 | Coordinatore | Astra Persistent (`gpt-6.3-astra`, sforzo `persistent`) |
 | Revisione iniziale e revisione di ogni modulo | Astra High |
 | Implementazione | Opus 5.6 High, uno nuovo per modulo |
-| Revisione a fine modulo | Fable 5.2 XHigh |
-| Parere quando un difetto si ripete | Fable 5.2 High |
+| Revisione a fine modulo | Opus 5.6 XHigh (`claude-opus-5-6`, sforzo `xhigh`), uno nuovo |
+| Parere quando un difetto si ripete | Opus 5.6 XHigh, uno nuovo |
 
 - Lancia gli agenti necessari, fino a 4 in parallelo (di più solo se Pasco indica il numero). I delegati non delegano.
 - A ogni passaggio dai contesto e skill giuste con un brief che basta da solo, secondo `pasco-handoff`: stato reale, file, vincoli, verifiche, skill da leggere e skill mancanti.
@@ -47,12 +47,12 @@ Per ogni modulo dello studio, sul ramo del ciclo e con commit divisi per respons
 1. Opus 5.6 implementa secondo `pasco-implement`.
 2. Astra High rivede.
 3. Le correzioni di poche righe le applica e le verifica chi coordina. Solo il resto torna a Opus e viene ricontrollato.
-4. A fine modulo Fable 5.2 XHigh rivede over-engineering, programmazione difensiva eccessiva e librerie che risolverebbero i problemi incontrati. Opus corregge e Astra ricontrolla.
+4. A fine modulo un nuovo Opus 5.6 XHigh rivede over-engineering, programmazione difensiva eccessiva e librerie che risolverebbero i problemi incontrati. Opus corregge e Astra ricontrolla.
 5. Chiuso il modulo, fai push sul repo GitHub del progetto e passa a una chat nuova con le stesse impostazioni, secondo `pasco-handoff`. Quando la nuova è partita, la chat vecchia smette di operare. Non metterla in settle: finirebbe tra le chat chiuse e il gruppo si vedrebbe due volte.
 
 ## Quando un difetto si ripete
 
-Se lo stesso difetto torna due o più volte, o la revisione continua a trovare problemi nello stesso punto, non chiedere un'altra correzione. Lancia un Fable 5.2 High e dagli tutto il contesto: il difetto, i tentativi già fatti e i rilievi di Astra.
+Se lo stesso difetto torna due o più volte, o la revisione continua a trovare problemi nello stesso punto, non chiedere un'altra correzione. Lancia un nuovo Opus 5.6 XHigh e dagli tutto il contesto: il difetto, i tentativi già fatti e i rilievi di Astra.
 
 Insieme a te deve capire se le correzioni proposte hanno senso o se si sta girando a vuoto, e se conviene cambiare prospettiva, API o libreria. Segui il suo esito e annotalo nel file del ciclo.
 
@@ -72,7 +72,7 @@ Ogni modulo ha la sua sezione, aggiornata durante il lavoro e chiusa prima di ca
 - **Miglioramenti:** cosa funziona meglio di prima e cosa si può ancora migliorare.
 - **Limiti:** di architettura, di libreria e ciò che non è stato verificato.
 
-La revisione di Fable parte da questo file. I limiti che restano veri vanno anche nella documentazione del progetto.
+La revisione di fine modulo di Opus 5.6 XHigh parte da questo file. I limiti che restano veri vanno anche nella documentazione del progetto.
 
 Chiuso l'ultimo modulo, scrivi in chat tutto il contenuto del file, modulo per modulo, e poi eliminalo. Quest'ultima chat resta aperta per Pasco.
 
