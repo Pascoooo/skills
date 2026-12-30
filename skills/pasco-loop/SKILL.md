@@ -11,7 +11,7 @@ Una chat coordinatrice per progetto. Il ciclo è lo stesso per i progetti univer
 
 | Ruolo | Modello |
 |---|---|
-| Coordinatore | Astra Persistent (`gpt-6.3-astra`, sforzo `persistent`) |
+| Coordinatore | Astra High (`gpt-6.3-astra`, sforzo `high`; `persistent` solo su richiesta, es. run notturne) |
 | Revisione iniziale e revisione di ogni modulo | Astra High |
 | Implementazione | Opus 5.6 High, uno nuovo per modulo |
 | Revisione a fine modulo | Opus 5.6 XHigh (`claude-opus-5-6`, sforzo `xhigh`), uno nuovo |
