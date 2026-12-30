@@ -48,7 +48,16 @@ Per ogni modulo dello studio, sul ramo del ciclo e con commit divisi per respons
 2. Astra High rivede.
 3. Le correzioni di poche righe le applica e le verifica chi coordina. Solo il resto torna a Opus e viene ricontrollato.
 4. A fine modulo un nuovo Opus 5.6 XHigh rivede over-engineering, programmazione difensiva eccessiva e librerie che risolverebbero i problemi incontrati. Opus corregge e Astra ricontrolla.
-5. Chiuso il modulo, fai push sul repo GitHub del progetto e passa a una chat nuova con le stesse impostazioni, secondo `pasco-handoff`. Quando la nuova è partita, la chat vecchia smette di operare. Non metterla in settle: finirebbe tra le chat chiuse e il gruppo si vedrebbe due volte.
+5. Prima di chiudere il modulo riordina la documentazione del progetto come indicato sotto.
+6. Chiuso il modulo, fai push sul repo GitHub del progetto e passa a una chat nuova con le stesse impostazioni, secondo `pasco-handoff`. Quando la nuova è partita, la chat vecchia smette di operare. Non metterla in settle: finirebbe tra le chat chiuse e il gruppo si vedrebbe due volte.
+
+## Documentazione a fine modulo
+
+Rileggi l'insieme dei documenti, dall'indice ai capitoli tecnici. Chi arriva per la prima volta deve capire subito cosa funziona, cosa è stato verificato, quali limiti restano e cosa manca.
+
+- Aggiorna ogni punto interessato. Metti l'esito prima dei dettagli e separa le funzioni previste da quelle disponibili. Distingui le prove locali o simulate, gli ambienti di sviluppo e il prodotto reale.
+- Tieni ogni decisione nel suo capitolo e rimanda lì dagli altri documenti. Correggi le contraddizioni e accorpa ripetizioni, tentativi superati e cronaca di lavoro. Conserva motivi, versioni, fonti, verifiche ripetibili e limiti ancora utili.
+- Confronta il testo con codice e risultati effettivi. Verifica indice, collegamenti, segnalibri e build della guida, se presente. Rileggi le differenze prima della consegna. Per i dettagli operativi usa il file del ciclo.
 
 ## Quando un difetto si ripete
 
