@@ -27,6 +27,7 @@ description: Standard di Pasco per implementare, correggere o riscrivere codice 
 - Niente import dinamici o `React.lazy` scritti a mano. Aggiungili solo se Pasco li chiede.
 - Non cambiare UI, testi, impostazioni o librerie fuori dalla richiesta. In un `pasco-loop` le dipendenze seguono la regola del ciclo. Una differenza visiva rispetto al riferimento è un bug.
 - Ogni astrazione deve risolvere un problema presente. Niente versioni multiple, compatibilità pre-release o file di inoltro.
+- **Difese proporzionate.** Aggiungi una difesa solo contro un danno visibile e plausibile: dati persi o esposti, permessi, denaro, azioni doppie. Se il disagio dura un attimo e si corregge da solo, non scrivere codice. Prima usa ciò che la libreria offre già.
 
 ## Test
 
@@ -35,8 +36,8 @@ Pochi e di valore: comportamento, permessi, concorrenza, errori e recupero. Nien
 Ogni comportamento ha una sola prova. Scegli lo strumento in base a cosa devi verificare.
 
 1. **Interfaccia:** segui la guida ufficiale di UI SDK (skill `ui-sdk`, `references/testing.md`). Per le pagine usa la libreria di test del framework e il test dell'agente. Per le nuove primitive usa `@ui-sdk/core/testing`. Senza UI SDK usa gli strumenti ufficiali del framework in uso. Testa i controlli reali (ruoli, etichette, focus, errori ARIA), senza fare mock delle primitive UI né asserire classi CSS di utilità.
-2. **Logica:** verifica con [TLA-ts](https://www.tla-ts.com/) (skill `tla`) tutto ciò che puoi modellare, incluse regole di accesso, calcoli, stati e concorrenza. Quando possibile il modello importa e chiama le funzioni vere del progetto, senza copiarle ([guida](https://www.tla-ts.com/llms.txt)).
-3. **Test normali:** usa l'ultima versione stabile del motore di test solo per ciò che i primi due strumenti non possono verificare, come i permessi effettivi sul database o le chiamate a servizi esterni.
+2. **Logica complessa:** usa [TLA-ts](https://www.tla-ts.com/) (skill `tla`) solo per concorrenza, permessi e stati con molte combinazioni. Il modello importa e chiama le funzioni vere del progetto, senza copiarle ([guida](https://www.tla-ts.com/llms.txt)).
+3. **Test normali:** usa l'ultima versione stabile del motore di test per le funzioni semplici, i permessi effettivi sul database e le chiamate a servizi esterni.
 
 Per le interfacce web controlla in un browser reale anche ciò che jsdom non riproduce, come layout, contrasto, trascinamento e spostamenti del focus tra campi. Per riprodurre problemi interattivi usa `playwright-interactive` quando disponibile. Per un audit UX richiesto usa `product-design:audit`. Se mancano, verifica manualmente nel browser gli stessi flussi e segnala eventuali limiti. Mantieni le modifiche entro la richiesta.
 
